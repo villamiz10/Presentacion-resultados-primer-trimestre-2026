@@ -128,6 +128,17 @@ const cases = [
   },
 ];
 
+const galleryImages = [
+  { id: 1, src: '/visita1.jpeg', title: 'Visita técnica a empresa Rizos Bucaramanga', category: 'Fortalecimiento' },
+  { id: 2, src: '/visita2.jpeg', title: 'Visita técnica a empresa Agrointec', category: 'Seguimiento' },
+  { id: 3, src: '/visita3.jpeg', title: 'Visita técnica a empresa Senda', category: 'Asesoría' },
+  { id: 4, src: '/visita4.jpeg', title: 'Visita técnica empresa Trompitas', category: 'Diagnóstico' },
+  { id: 5, src: '/visita5.jpeg', title: 'Visita empresa Colchones Dulces Sueños', category: 'Capacitación' },
+  { id: 6, src: '/visita6.jpeg', title: 'Visita técnica empresa Que Buñuelo!', category: 'Vinculación' },
+  { id: 7, src: '/visita7.jpeg', title: 'Visita técnica a empresa Rehutil', category: 'Acompañamiento' },
+  { id: 8, src: '/visita8.jpeg', title: 'Visita a empresa ska vi accesorios y joyeria', category: 'Evaluación' },
+];
+
 export default function App() {
   const [selectedCase, setSelectedCase] = useState(null);
 
@@ -412,6 +423,68 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Power BI Section */}
+      <section className="py-24 px-6 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-16">
+            <h2 className="text-4xl font-black mb-4">Indicadores de Gestión</h2>
+            <p className="text-gray-500 max-w-md">
+              Visualización interactiva de los resultados y el impacto generado por el Centro de Desarrollo Empresarial.
+            </p>
+          </div>
+
+          <div className="w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-gray-100 bg-gray-50">
+            <iframe 
+              title="Reporte Power BI" 
+              width="100%" 
+              height="100%" 
+              src="https://app.powerbi.com/view?r=eyJrIjoiZDI0NTc2MGYtNWIzMi00MDE1LTgyMDQtMTVlZDkwNDMwZWE2IiwidCI6IjQ3MWE0YmM3LTg3ODgtNGI0OC04MDYyLTc4NWFmNjJjMDM3MiIsImMiOjR9" 
+              frameBorder="0" 
+              allowFullScreen={true}
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section className="py-24 px-6 bg-gray-50/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-16">
+            <h2 className="text-4xl font-black mb-4">Galería de Visitas</h2>
+            <p className="text-gray-500 max-w-md">
+              Algunas visitas a empresas efectuadas durante el trimestre.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {galleryImages.map((image, index) => (
+              <motion.div
+                key={image.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-gray-200 shadow-lg"
+              >
+                <img
+                  src={image.src}
+                  alt={image.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = `https://picsum.photos/seed/visit${image.id}/800/600`;
+                  }}
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+                  <p className="text-white/60 text-xs font-bold uppercase tracking-widest mb-1">{image.category}</p>
+                  <h3 className="text-white text-xl font-bold">{image.title}</h3>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="py-20 px-6 border-t border-gray-200">
