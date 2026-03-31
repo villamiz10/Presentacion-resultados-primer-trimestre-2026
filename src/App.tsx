@@ -426,7 +426,7 @@ export default function App() {
                 <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Centro de Desarrollo Empresarial</p>
               </div>
             </div>
-            <p className="text-gray-500 max-w-xs">Impulsando el crecimiento y la competitividad de las empresas del mañana.</p>
+            <p className="text-gray-500 max-w-xs">Somos una red de espacios de acompañamiento y consultoría empresarial sin costo, diseñada para potenciar los resultados de las empresas santandereanas.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-12">
